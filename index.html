@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Profesjonalna Tablica PKP</title>
+
+<style>
+body {
+    margin: 0;
+    background: #0a0f1c;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+    display: flex;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+}
+
+/* PANEL */
+.panel {
+    width: 320px;
+    padding: 20px;
+    background: #111827;
+}
+
+.panel input {
+    width: 100%;
+    margin-top: 6px;
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #1f2937;
+    border: none;
+    color: white;
+    border-radius: 6px;
+}
+
+.panel button {
+    width: 100%;
+    padding: 10px;
+    background: #2563eb;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+/* TABLICA */
+.board {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* RAMKA */
+.frame {
+    background: #111;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow:
+        inset 0 0 10px #000,
+        0 10px 40px rgba(0,0,0,0.8);
+}
+
+/* EKRAN */
+.display {
+    width: 900px;
+    height: 260px;
+    background: linear-gradient(180deg, #1e1b4b, #312e81);
+    border-radius: 8px;
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* GÓRNY PASEK */
+.topbar {
+    background: rgba(255,255,255,0.1);
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+/* WIERSZ */
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.time {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.train {
+    font-size: 18px;
+}
+
+.route {
+    font-size: 18px;
+    color: #c7d2fe;
+}
+
+.platform {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+/* CEL */
+.destination {
+    margin-top: 25px;
+    font-size: 34px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* TICKER */
+.ticker {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: transparent; /* usunięcie czarnego tła */
+    overflow: hidden;
+    height: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.ticker-text {
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: scroll 12s linear infinite;
+    font-weight: bold;
+}
+
+/* ANIMACJA */
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* UKRYWANIE */
+.hidden {
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="panel">
+    <h3>Panel sterowania</h3>
+
+    <input id="name" placeholder="Nazwa pociągu (IC MICKIEWICZ)">
+    <input id="time" placeholder="Godzina">
+    <input id="train" placeholder="Numer">
+    <input id="route" placeholder="Relacja">
+    <input id="destination" placeholder="Stacja końcowa">
+    <input id="platform" placeholder="Peron">
+    <input id="message" placeholder="Komunikat">
+
+    <button onclick="updateBoard()">Aktualizuj</button>
+</div>
+
+<div class="board">
+<div class="frame">
+<div class="display">
+
+    <div id="topbar" class="topbar hidden"></div>
+
+    <div class="row">
+        <div>
+            <div id="d_time" class="time hidden"></div>
+            <div id="d_train" class="train hidden"></div>
+        </div>
+
+        <div id="d_route" class="route hidden"></div>
+
+        <div id="d_platform" class="platform hidden"></div>
+    </div>
+
+    <div id="d_destination" class="destination hidden"></div>
+
+    <div id="ticker" class="ticker hidden">
+        <div id="ticker_text" class="ticker-text"></div>
+    </div>
+
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+function setField(id, value) {
+    const el = document.getElementById(id);
+    if (value.trim() === "") {
+        el.classList.add("hidden");
+    } else {
+        el.textContent = value;
+        el.classList.remove("hidden");
+    }
+}
+
+function updateBoard() {
+    setField("topbar", document.getElementById("name").value);
+    setField("d_time", document.getElementById("time").value);
+    setField("d_train", document.getElementById("train").value);
+    setField("d_route", document.getElementById("route").value);
+    setField("d_destination", document.getElementById("destination").value);
+    setField("d_platform", document.getElementById("platform").value);
+
+    const msg = document.getElementById("message").value;
+    const ticker = document.getElementById("ticker");
+    const tickerText = document.getElementById("ticker_text");
+
+    if (msg.trim() === "") {
+        ticker.classList.add("hidden");
+    } else {
+        tickerText.textContent = msg;
+        ticker.classList.remove("hidden");
+    }
+}
+</script>
+
+</body>
+</html>
